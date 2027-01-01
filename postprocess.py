@@ -9,7 +9,7 @@ def optimize_threshold(true_labels, probabilities, classes):
     optimal_threshold = thresholds[optimal_idx]
 
     if np.isinf(optimal_threshold) or np.isnan(optimal_threshold):
-        print("⚠️ Warning: Invalid threshold detected. Setting to default 0.5")
+        print("WARNING: Invalid threshold detected. Setting to default 0.5")
         optimal_threshold = 0.5
 
     print(f'Optimal threshold found: {optimal_threshold:.4f}')
@@ -21,7 +21,7 @@ def optimize_threshold(true_labels, probabilities, classes):
     print("Unique true labels:", set(true_labels))
 
     if len(set(optimized_preds)) < len(classes):
-        print("⚠️ Warning: Not all classes are present in predictions!")
+        print("WARNING: Not all classes are present in predictions!")
         missing_classes = set(range(len(classes))) - set(optimized_preds)
         for missing in missing_classes:
             optimized_preds = np.append(optimized_preds, missing)
